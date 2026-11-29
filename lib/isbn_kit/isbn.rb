@@ -136,7 +136,7 @@ module IsbnKit
 
     # Whether another value denotes the same ISBN as this one.
     #
-    # Intended to compare ISBNs by identity, so that an ISBN-10 and its
+    # Compare ISBNs by identity, so that an ISBN-10 and its
     # ISBN-13 equivalent are considered equal.
     #
     # @param other_isbn [String, Object] the ISBN to compare against
