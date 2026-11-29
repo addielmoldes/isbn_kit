@@ -37,6 +37,8 @@ isbn.isbn10? # => true
 
 isbn.isbn13? # => false
 
+isbn.equivalent? "9780306406157" # => true
+
 # Returns a new IsbnKit::Isbn instance
 isbn.to_isbn13 # => #<IsbnKit::Isbn:0x00007f640bf4f080 @isbn="9780306406157">
 ```
