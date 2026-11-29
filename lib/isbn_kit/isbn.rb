@@ -139,10 +139,18 @@ module IsbnKit
     # Intended to compare ISBNs by identity, so that an ISBN-10 and its
     # ISBN-13 equivalent are considered equal.
     #
-    # @param other_isbn [String, IsbnKit::Isbn] the ISBN to compare against
+    # @param other_isbn [String, Object] the ISBN to compare against
     # @return [Boolean] +true+ if both values represent the same ISBN
     def equivalent?(other_isbn)
-      raise NotImplementedError
+      other_isbn = Isbn.new other_isbn
+
+      return true if self == other_isbn
+
+      return false unless other_isbn.valid?
+
+      return self == other_isbn.to_isbn10 if isbn10?
+
+      self == other_isbn.to_isbn13 if isbn13?
     end
 
     # Returns the ISBN string representation.

@@ -36,7 +36,7 @@ module IsbnKit
 
     def to_isbn13!: -> Isbn
 
-    def equivalent?: (String) -> bool
+    def equivalent?: (String | Object) -> bool
 
     private
 
