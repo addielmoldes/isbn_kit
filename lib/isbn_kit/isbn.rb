@@ -151,14 +151,10 @@ module IsbnKit
 
     # Compares the normalized ISBN string with another value.
     #
-    # @note The comparison is against a String, so to compare two {Isbn} instances
-    #   by value, compare one of them with the other's {#to_s}:
-    #   <tt>isbn == other.to_s</tt>.
-    #
-    # @param other [String] the value to compare with the normalized ISBN
+    # @param other [Object] the value to compare with the normalized ISBN
     # @return [Boolean] +true+ when +other+ equals the normalized ISBN string
     def ==(other)
-      @isbn == other
+      @isbn == other.to_s
     end
 
     private
