@@ -31,7 +31,6 @@ module IsbnKit
     #   hyphens, underscores or whitespace
     def initialize(isbn)
       @isbn = normalize(isbn).freeze
-      freeze
     end
 
     # Whether the normalized value is a well-formed, valid ISBN.
@@ -50,7 +49,9 @@ module IsbnKit
     #
     # @return [Boolean] +true+ if the value is a valid ISBN-10
     def isbn10?
-      @isbn.match?(/\A\d{9}[\dX]\z/) && valid_isbn10_checksum?
+      return @isbn10 unless @isbn10.nil?
+
+      @isbn10 = @isbn.match?(/\A\d{9}[\dX]\z/) && valid_isbn10_checksum?
     end
 
     # Whether the value is a valid ISBN-13.
@@ -60,7 +61,9 @@ module IsbnKit
     #
     # @return [Boolean] +true+ if the value is a valid ISBN-13
     def isbn13?
-      @isbn.match?(/\A(978|979)\d{10}\z/) && valid_isbn13_checksum?
+      return @isbn13 unless @isbn13.nil?
+
+      @isbn13 = @isbn.match?(/\A(978|979)\d{10}\z/) && valid_isbn13_checksum?
     end
 
     # The individual components of the ISBN.
