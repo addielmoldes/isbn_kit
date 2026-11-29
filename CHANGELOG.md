@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## Added
+
+- **Isbn#equivalent?** method implementation
+
+### Changed
+
+- **Isbn#==** method converts the argument to string.
+- Caching the values of *#isbn10?* and *#isbn13?*
+
 ## [0.1.1] - 2026-11-25
 
 ### Added
